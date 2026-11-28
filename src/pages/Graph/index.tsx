@@ -6,8 +6,6 @@ import {
   Background,
   Panel,
   addEdge,
-  applyNodeChanges,
-  applyEdgeChanges,
   useOnSelectionChange,
   useReactFlow,
   MarkerType,
@@ -180,11 +178,11 @@ const Graph = (): React.ReactNode => {
 
   // base event handling
   const onNodesChange: OnNodesChange = useCallback(
-    (changes) => setPlaylistNodes((nds) => applyNodeChanges(changes, nds)),
+    (changes) => setPlaylistNodes((nds) => changes.applyTo(nds)),
     [setPlaylistNodes]
   );
   const onEdgesChange: OnEdgesChange = useCallback(
-    (changes) => setLinkEdges((eds) => applyEdgeChanges(changes, eds)),
+    (changes) => setLinkEdges((eds) => changes.applyTo(eds)),
     [setLinkEdges]
   );
 
@@ -568,7 +566,7 @@ const Graph = (): React.ReactNode => {
         onEdgesChange={onEdgesChange}
         onConnect={onFlowConnect}
         proOptions={proOptions}
-        colorMode={"light"}
+        forceColorMode={"light"}
         fitView
         minZoom={0.05}
         maxZoom={20}
